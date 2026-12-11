@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - master
   pull_request:
 
 jobs:
@@ -15,6 +15,16 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Check API_KEY secret availability
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          if [ -n "$API_KEY" ]; then
+            echo "API_KEY secret is configured."
+          else
+            echo "API_KEY secret is not configured (it may be unavailable to forked pull requests)."
+          fi
 
       - name: Cache pip dependencies
         uses: actions/cache@v4
