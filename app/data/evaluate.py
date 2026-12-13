@@ -2,11 +2,9 @@ import os
 from pathlib import Path
 
 import joblib
+from data_prep import load_data, prepare_data
 from dotenv import load_dotenv
 from sklearn.metrics import accuracy_score
-
-from data_prep import load_data, prepare_data
-
 
 load_dotenv()
 

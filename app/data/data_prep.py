@@ -4,7 +4,6 @@ import pandas as pd
 from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split
 
-
 load_dotenv()
 
 TARGET_COLUMN = os.getenv("TARGET_COLUMN", "target")

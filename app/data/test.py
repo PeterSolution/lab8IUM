@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 import pytest
-
 from data_prep import load_data, prepare_data
 
 

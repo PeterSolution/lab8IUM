@@ -4,14 +4,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import joblib
+from data_prep import load_data, prepare_data
 from dotenv import load_dotenv
+from evaluate import evaluate_model
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-
-from data_prep import load_data, prepare_data
-from evaluate import evaluate_model
-
 
 load_dotenv()
 
